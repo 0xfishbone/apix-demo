@@ -1,0 +1,28 @@
+name: APIX production check
+
+# Runs APIX on every pull request: scan (repo) + map validate + check (when an
+# apix.yaml is present), posts one sticky comment, and fails the check on
+# blockers from any of the three. See https://www.npmjs.com/package/apix-hedera.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write # so APIX can post/update its one comment
+
+jobs:
+  apix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history so keys committed and later deleted are still found.
+          fetch-depth: 0
+
+      # Pinned to the apix-hedera 2.3.0 release commit on the canonical repo.
+      - uses: tdeu/apix@09914d237753f2e9d22d51ffd847a9c3eb64b9a3
+        with:
+          networks: testnet # add mainnet only when you want check to read it
+          fail-on: blocker # use `warning` to fail on warnings too
+          comment: "true"
+          # sarif: apix.sarif # uncomment to also upload to GitHub code scanning
