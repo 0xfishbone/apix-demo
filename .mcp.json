@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "apix-hedera": {
+      "command": "npx",
+      "args": ["-y", "-p", "apix-hedera", "-p", "@modelcontextprotocol/sdk@1", "apix", "mcp"]
+    },
     "hedera-docs": {
       "type": "http",
       "url": "https://docs.hedera.com/mcp"

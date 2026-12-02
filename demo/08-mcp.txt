@@ -1,0 +1,31 @@
+# Stage 8 — apix mcp server: all 7 read-only tools listed and called over stdio.
+# Config in .mcp.json uses the npx form: npx -y -p apix-hedera -p @modelcontextprotocol/sdk@1 apix mcp
+# (this run used the equivalent locally-installed apix bin for speed; the npx
+#  form downloads both packages on first use, which is slower.)
+
+Connected to apix mcp server over stdio.
+
+tools/list -> 7 tools:
+  - apix_scan
+  - apix_map_validate
+  - apix_map_schema
+  - apix_map
+  - apix_check
+  - apix_verify
+  - apix_brief
+
+Expected 7: ALL PRESENT ✓
+
+Calling each tool (first line of each response):
+  apix_scan: apix scan: no problems found (0 blockers, 0 warnings).
+  apix_map_validate: apix map validate: no problems found (0 blockers, 0 warnings).
+  apix_map_schema: apix map schema: the JSON Schema of apix.yaml follows.
+  apix_map: apix map: 1 holder, 1 token, 2 contracts declared in apix.yaml.
+  apix_check: apix check (testnet): 0 blockers, 0 warnings, 2 info: INFO A key is controlled by the contract itself (apix.yaml:35); IN
+  apix_verify: apix verify (testnet): Verified: no blockers.
+  apix_brief: APIX · decisions recorded in apix.yaml for apix-demo (networks: testnet). Read apix.yaml before changing any key, decima
+
+All 7 tools responded. Server closed.
+real 3.29
+user 1.00
+sys 0.32
