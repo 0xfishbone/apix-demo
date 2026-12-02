@@ -1,0 +1,35 @@
+APIX v2.3.0
+Draft written: apix.draft.yaml
+
+Tokens (0): none
+Contracts (2): HederaToken (0.0.8489675 testnet); HtsTokenCreator (0.0.8489677 testnet)
+Holders (0): none
+
+Next: Review the comments, rename apix.draft.yaml to apix.yaml, run apix map validate and apix check, and commit it in a pull request.
+real 2.31
+user 0.62
+sys 0.23
+
+=== apix.draft.yaml that map draft wrote (reviewed, then merged into apix.yaml) ===
+# Draft production map, written by apix map draft from the repository and the chain (testnet) as they are today.
+# It describes the chain; it does not say the setup is right. Every "review" comment needs a decision.
+# Next: Review the comments, rename apix.draft.yaml to apix.yaml, run apix map validate and apix check, and commit it in a pull request.
+
+apix: 1
+project: sh
+networks: [ testnet ]
+holders: {}
+tokens: {}
+contracts:
+  # found in packages/nextjs/contracts/deployedContracts.ts:9 (HederaToken)
+  HederaToken:
+    id: { testnet: 0.0.8489675 }
+    # controlled by the contract itself
+    admin_key: none
+    upgrade: none
+  # found in packages/nextjs/contracts/deployedContracts.ts:427 (HtsTokenCreator)
+  HtsTokenCreator:
+    id: { testnet: 0.0.8489677 }
+    # controlled by the contract itself
+    admin_key: none
+    upgrade: none

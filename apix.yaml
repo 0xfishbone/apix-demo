@@ -25,3 +25,16 @@ tokens:
       pause: none
       fee_schedule: none
       metadata: none
+
+# Deployed contracts from packages/nextjs/contracts/deployedContracts.ts,
+# reviewed from `apix map draft`: each is controlled by the contract itself
+# (no external admin key) and is not an upgradeable proxy.
+contracts:
+  HederaToken:
+    id: { testnet: 0.0.8489675 }
+    admin_key: none
+    upgrade: none
+  HtsTokenCreator:
+    id: { testnet: 0.0.8489677 }
+    admin_key: none
+    upgrade: none

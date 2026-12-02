@@ -1,0 +1,18 @@
+APIX v2.3.0
+
+APIX check · apix.yaml · 1 token, 2 contracts on testnet
+
+INFO     A key is controlled by the contract itself  apix.yaml:35
+  The map declares contract "HederaToken" admin key as "none", and on-chain it is controlled by itself (0.0.8489675, no external admin) — there is no external admin, which matches, but it is not the same as having no key at all.
+  Fix: Leave it if the contract is meant to govern itself; otherwise set or clear the key on-chain to match the map.
+  rule: check/self-admin · id: 736a2b6af65d4d5f
+
+INFO     A key is controlled by the contract itself  apix.yaml:39
+  The map declares contract "HtsTokenCreator" admin key as "none", and on-chain it is controlled by itself (0.0.8489677, no external admin) — there is no external admin, which matches, but it is not the same as having no key at all.
+  Fix: Leave it if the contract is meant to govern itself; otherwise set or clear the key on-chain to match the map.
+  rule: check/self-admin · id: 736a2b6af65d4d5f#2
+
+Result: 2 info
+real 1.95
+user 0.59
+sys 0.16

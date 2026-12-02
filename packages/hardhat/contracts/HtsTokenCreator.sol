@@ -10,6 +10,18 @@ contract HtsTokenCreator {
     /// HTS response code for success
     int64 public constant SUCCESS = 22;
 
+    /// Only this address may mint new supply.
+    address public immutable owner;
+
+    constructor() {
+        owner = msg.sender;
+    }
+
+    modifier onlyOwner() {
+        require(msg.sender == owner, "HtsTokenCreator: not owner");
+        _;
+    }
+
     event TokenCreated(address indexed tokenAddress, string name, string symbol);
     event TokenMinted(address indexed tokenAddress, int64 newTotalSupply);
 
@@ -48,8 +60,8 @@ contract HtsTokenCreator {
         return created;
     }
 
-    /// Mints additional supply to the token's treasury. Caller must hold supply key.
-    function mintToken(address token, uint256 amount) external returns (int64 newTotalSupply) {
+    /// Mints additional supply to the token's treasury. Restricted to the owner.
+    function mintToken(address token, uint256 amount) external onlyOwner returns (int64 newTotalSupply) {
         (int64 responseCode, int64 newSupply, ) = IHederaTokenService(HTS).mintToken(
             token,
             int64(uint64(amount)),

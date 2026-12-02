@@ -21,9 +21,11 @@ const deployTicketSale: DeployFunction = async function (hre: HardhatRuntimeEnvi
   const signer = await hre.ethers.getSigner(deployer);
   const ticketSale = await hre.ethers.getContractAt("TicketSale", sale.address, signer);
 
-  // One ticket costs 0.5 HBAR.
-  await ticketSale.setTicketPrice(hre.ethers.parseEther("0.5"));
-  console.log("TicketSale priced at 0.5 HBAR");
+  // One ticket costs 0.5 HBAR. On Hedera, msg.value is in tinybars (8 decimals),
+  // so price in tinybars: 0.5 HBAR = 0.5 * 1e8 tinybars.
+  const TINYBARS_PER_HBAR = 100_000_000n;
+  await ticketSale.setTicketPrice((TINYBARS_PER_HBAR * 5n) / 10n);
+  console.log("TicketSale priced at 0.5 HBAR (50,000,000 tinybars)");
 
   // Mint the TCKT ticket token through the HtsTokenCreator from the starter.
   const creator = await get("HtsTokenCreator");
