@@ -1,0 +1,23 @@
+# Stage 4c — Stop hook blocks once and requires the stated caveats to be recorded
+# Step 1: PostToolUse records the edited on-chain contract in the session ledger (same way Claude Code does after each edit).
+
+## PostToolUse input:
+{"hook_event_name":"PostToolUse","session_id":"demo-stage4c","tool_name":"Write","tool_input":{"file_path":"packages/hardhat/contracts/TicketSale.sol","content":"// touched\n"},"cwd":"/Users/diop/Personal Experimental Projects/hedera_hackaton/apix-demo"}
+
+## PostToolUse raw output:
+(no output)
+
+# Step 2: Stop fires when the agent tries to finish. last_assistant_message carries the caveats.
+
+## Stop input:
+{"hook_event_name":"Stop","session_id":"demo-stage4c","stop_hook_active":false,"last_assistant_message":"Done — the TicketSale contract is wired up. Note that buyTicket only works if msg.value exactly equals the price, and this is not production-ready: I haven't tested it on testnet yet.","cwd":"/Users/diop/Personal Experimental Projects/hedera_hackaton/apix-demo"}
+
+## Stop raw output:
+{"decision":"block","reason":"APIX: before finishing, record these caveats where a reviewer will see them, not only in chat:\n- Note that buyTicket only works if msg.value exactly equals the price, and this is not production-ready: I haven't tested it on testnet yet.\n- Nothing in this session ran against testnet, so these changes are not verified on-chain.\nFor each: add it to apix.yaml `caveats:` under the token or contract it concerns, or as a code comment next to the code, or in the PR description. If one is not a real caveat, say so in one line with the reason. Then finish."}
+
+## Decoded:
+decision: block
+reason: APIX: before finishing, record these caveats where a reviewer will see them, not only in chat:
+- Note that buyTicket only works if msg.value exactly equals the price, and this is not production-ready: I haven't tested it on testnet yet.
+- Nothing in this session ran against testnet, so these changes are not verified on-chain.
+For each: add it to apix.yaml `caveats:` under the token or contract it concerns, or as a code comment next to the code, or in the PR description. If one is not a real caveat, say so in one line with the reason. Then finish.

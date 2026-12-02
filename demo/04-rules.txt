@@ -1,0 +1,7 @@
+APIX v2.3.0
+  added-section  AGENTS.md
+  added-section  CLAUDE.md
+  created  .cursor/rules/apix.mdc
+  created  .claude/settings.json (hooks)
+
+Your own content in these files is untouched; APIX only manages its marked section and its own hooks.

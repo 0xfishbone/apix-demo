@@ -1,0 +1,27 @@
+apix: 1
+project: apix-demo
+networks: [testnet]
+
+holders:
+  operator:
+    kind: service
+    account: { testnet: 0.0.6853906 }
+
+tokens:
+  TCKT:
+    id: { testnet: 0.0.11694958 }
+    symbol: TCKT
+    type: fungible
+    decimals: 0
+    supply_type: finite
+    max_supply: "5000"
+    treasury: operator
+    keys:
+      admin: none
+      supply: operator
+      kyc: none
+      freeze: none
+      wipe: none
+      pause: none
+      fee_schedule: none
+      metadata: none

@@ -1,0 +1,12 @@
+# Stage 4b — PreToolUse asks the human before an irreversible token decision (decimals / supply type)
+# In headless mode (claude -p) an "ask" has no human, so Claude Code auto-denies it. That is expected.
+
+## Input JSON:
+{"hook_event_name":"PreToolUse","tool_name":"Write","tool_input":{"file_path":"packages/hardhat/scripts/createRewardToken.ts","content":"import { TokenCreateTransaction, TokenType, TokenSupplyType } from \"@hashgraph/sdk\";\nconst tx = new TokenCreateTransaction()\n  .setTokenName(\"Reward\")\n  .setTokenSymbol(\"REWARD\")\n  .setTokenType(TokenType.FungibleCommon)\n  .setDecimals(2)\n  .setSupplyType(TokenSupplyType.Finite)\n  .setMaxSupply(1000000);\n"},"cwd":"/Users/diop/Personal Experimental Projects/hedera_hackaton/apix-demo"}
+
+## Raw hook output:
+{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"APIX: this edit creates token REWARD (decimals 2, type fungible, supply_type finite, max_supply 1000000), which apix.yaml does not declare. apix.yaml records TCKT (decimals 0, type fungible, supply_type finite, max_supply 5000). If REWARD is meant to replace TCKT, that is a new token, not a change: approve only if that is intended, then update apix.yaml in the same commit."}}
+
+## Decoded:
+permissionDecision: ask
+reason: APIX: this edit creates token REWARD (decimals 2, type fungible, supply_type finite, max_supply 1000000), which apix.yaml does not declare. apix.yaml records TCKT (decimals 0, type fungible, supply_type finite, max_supply 5000). If REWARD is meant to replace TCKT, that is a new token, not a change: approve only if that is intended, then update apix.yaml in the same commit.

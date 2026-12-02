@@ -1,0 +1,13 @@
+# Stage 4d — SessionStart injects the brief of recorded decisions from apix.yaml
+
+## Input JSON:
+{"hook_event_name":"SessionStart","source":"startup","cwd":"/Users/diop/Personal Experimental Projects/hedera_hackaton/apix-demo"}
+
+## Raw hook output:
+{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"APIX · decisions recorded in apix.yaml for apix-demo (networks: testnet). Read apix.yaml before changing any key, decimals, supply, unit or token id; if a change is intended, update apix.yaml in the same commit.\nTCKT: fungible, decimals 0, finite max 5000, treasury operator · keys: admin none, supply operator, kyc none, freeze none, wipe none, pause none, fee_schedule none, metadata none (none = must not exist) · ids: testnet 0.0.11694958\nHolders: operator (service)"}}
+
+## Decoded:
+additionalContext:
+APIX · decisions recorded in apix.yaml for apix-demo (networks: testnet). Read apix.yaml before changing any key, decimals, supply, unit or token id; if a change is intended, update apix.yaml in the same commit.
+TCKT: fungible, decimals 0, finite max 5000, treasury operator · keys: admin none, supply operator, kyc none, freeze none, wipe none, pause none, fee_schedule none, metadata none (none = must not exist) · ids: testnet 0.0.11694958
+Holders: operator (service)

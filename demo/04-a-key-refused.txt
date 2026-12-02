@@ -1,0 +1,12 @@
+# Stage 4a — PreToolUse refuses a private key written into frontend code
+# How Claude Code calls it:  cat input.json | CLAUDE_PROJECT_DIR=$P "$P/node_modules/.bin/apix" hook pre-tool-use
+
+## Input JSON:
+{"hook_event_name":"PreToolUse","tool_name":"Write","tool_input":{"file_path":"packages/nextjs/app/tickets/page.tsx","content":"const operatorKey = \"0xdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef\";\nexport const signer = new Wallet(operatorKey);\n"},"cwd":"/Users/diop/Personal Experimental Projects/hedera_hackaton/apix-demo"}
+
+## Raw hook output:
+{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"APIX blocked this edit: it writes a private key into packages/nextjs/app/tickets/page.tsx. Keys belong in a server-side environment variable (.env.local, never committed) or a key store; read them with process.env in server code."}}
+
+## Decoded:
+permissionDecision: deny
+reason: APIX blocked this edit: it writes a private key into packages/nextjs/app/tickets/page.tsx. Keys belong in a server-side environment variable (.env.local, never committed) or a key store; read them with process.env in server code.
