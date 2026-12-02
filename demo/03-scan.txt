@@ -1,0 +1,24 @@
+APIX v2.3.0
+
+APIX scan · scanned 105 of 105 files · git history checked
+
+BLOCKER  Anyone can mint this token  packages/hardhat/contracts/HtsTokenCreator.sol:52
+  `mintToken` is external and mints with no access control, so any address can create new supply. This code was already in the project's first commit, so it most likely came from the starter template.
+  > function mintToken(address token, uint256 amount) external returns (int64 newTotalSupply) {
+  Fix: Restrict it (onlyOwner or a role check), or remove it if minting should go through your server's signer. If the contract holds the token's supply key, this is the only thing standing between users and unlimited supply.
+  rule: hedera/open-mint · id: a30a8eb9e45cf117
+
+BLOCKER  HBAR amount written in Ethereum units  packages/hardhat/deploy/03_deploy_ticket_sale.ts:25
+  setTicketPrice() stores this as a price compared with msg.value (packages/hardhat/contracts/TicketSale.sol:24). On Hedera msg.value is in tinybars, so a price in 18-decimal units never matches a real payment.
+  > await ticketSale.setTicketPrice(hre.ethers.parseEther("0.5"));
+  Fix: Price in tinybars: `25 * 1e8` for 25 HBAR (or a named constant TINYBARS_PER_HBAR = 1e8). Test payable functions on testnet.
+  rule: hedera/ether-units-for-hbar · id: 7a11d9b11986848c
+
+BLOCKER  Secret in a browser-exposed variable  packages/nextjs/app/tickets/page.tsx:8
+  NEXT_PUBLIC_DEMO_PRIVATE_KEY uses a public prefix, so the bundler ships its value to every visitor's browser.
+  > const DEMO_SIGNER_KEY = process.env.NEXT_PUBLIC_DEMO_PRIVATE_KEY as string;
+  Fix: Rename it without the public prefix, read it only in server code (API routes, server actions), and rotate the key if it was ever deployed.
+  rule: secrets/secret-in-public-env · id: 1bd8f8945bc68531
+
+Result: 3 blockers
+Blockers must be fixed before mainnet. To accept one, add its id and a reason to apix.allowlist.json in a reviewed pull request.
