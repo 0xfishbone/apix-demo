@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "APIX",
+          "version": "2.3.0",
+          "informationUri": "https://github.com/tdeu/apix",
+          "rules": [
+            {
+              "id": "check/self-admin",
+              "name": "checkSelfAdmin",
+              "shortDescription": {
+                "text": "A key is controlled by the contract itself"
+              },
+              "help": {
+                "text": "Leave it if the contract is meant to govern itself; otherwise set or clear the key on-chain to match the map."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "authority"
+                ],
+                "security-severity": "2.0"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "check/self-admin",
+          "level": "note",
+          "message": {
+            "text": "The map declares contract \"HederaToken\" admin key as \"none\", and on-chain it is controlled by itself (0.0.8489675, no external admin) — there is no external admin, which matches, but it is not the same as having no key at all. Fix: Leave it if the contract is meant to govern itself; otherwise set or clear the key on-chain to match the map."
+          },
+          "partialFingerprints": {
+            "apixFindingId": "736a2b6af65d4d5f"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apix.yaml"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "check/self-admin",
+          "level": "note",
+          "message": {
+            "text": "The map declares contract \"HtsTokenCreator\" admin key as \"none\", and on-chain it is controlled by itself (0.0.8489677, no external admin) — there is no external admin, which matches, but it is not the same as having no key at all. Fix: Leave it if the contract is meant to govern itself; otherwise set or clear the key on-chain to match the map."
+          },
+          "partialFingerprints": {
+            "apixFindingId": "736a2b6af65d4d5f#2"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apix.yaml"
+                },
+                "region": {
+                  "startLine": 39
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "command": "check",
+  "findings": [
+    {
+      "area": "authority",
+      "file": "apix.yaml",
+      "fix": "Leave it if the contract is meant to govern itself; otherwise set or clear the key on-chain to match the map.",
+      "id": "736a2b6af65d4d5f",
+      "line": 35,
+      "message": "The map declares contract \"HederaToken\" admin key as \"none\", and on-chain it is controlled by itself (0.0.8489675, no external admin) — there is no external admin, which matches, but it is not the same as having no key at all.",
+      "rule": "check/self-admin",
+      "severity": "info",
+      "title": "A key is controlled by the contract itself"
+    },
+    {
+      "area": "authority",
+      "file": "apix.yaml",
+      "fix": "Leave it if the contract is meant to govern itself; otherwise set or clear the key on-chain to match the map.",
+      "id": "736a2b6af65d4d5f#2",
+      "line": 39,
+      "message": "The map declares contract \"HtsTokenCreator\" admin key as \"none\", and on-chain it is controlled by itself (0.0.8489677, no external admin) — there is no external admin, which matches, but it is not the same as having no key at all.",
+      "rule": "check/self-admin",
+      "severity": "info",
+      "title": "A key is controlled by the contract itself"
+    }
+  ],
+  "map": "apix.yaml",
+  "network": "testnet",
+  "notOnNetwork": [],
+  "schemaVersion": 1,
+  "summary": {
+    "blocker": 0,
+    "info": 2,
+    "warning": 0
+  }
+}
