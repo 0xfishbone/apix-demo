@@ -1,0 +1,1 @@
+{"hook_event_name":"PostToolUse","session_id":"demo-stage4c","tool_name":"Write","tool_input":{"file_path":"packages/hardhat/contracts/TicketSale.sol","content":"// touched\n"},"cwd":"/Users/diop/Personal Experimental Projects/hedera_hackaton/apix-demo"}

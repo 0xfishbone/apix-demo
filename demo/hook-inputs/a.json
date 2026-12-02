@@ -1,0 +1,1 @@
+{"hook_event_name":"PreToolUse","tool_name":"Write","tool_input":{"file_path":"packages/nextjs/app/tickets/page.tsx","content":"const operatorKey = \"0xdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef\";\nexport const signer = new Wallet(operatorKey);\n"},"cwd":"/Users/diop/Personal Experimental Projects/hedera_hackaton/apix-demo"}
