@@ -37,6 +37,8 @@
   },
   "packageManager": "npm@10.0.0",
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "apix-hedera": "^2.3.0",
     "husky": "^9.1.6",
     "lint-staged": "^15.2.10"
   },
